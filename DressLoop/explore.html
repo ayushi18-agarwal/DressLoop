@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Explore Collection | GlamRack</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">GlamRack</div>
+  <nav>
+    <a href="index.html">About</a>
+    <a href="explore.html" class="active">Collection</a>
+    <a href="#">How it Works</a>
+    <a href="login.html" class="login-btn">Login</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="explore-hero">
+  <div class="hero-content">
+    <div class="text">
+      <h1>Explore Our Collection</h1>
+      <p>Rent luxury outfits for every celebration</p>
+    </div>
+    <div class="image">
+      <img src="images/download.jpg" alt="Luxury Outfit">
+    </div>
+  </div>
+</section>
+
+
+<!-- CATEGORY FILTER -->
+<section class="category-filter">
+  <button class="filter-btn active" data-category="all">All</button>
+  <button class="filter-btn" data-category="festive">Festive</button>
+  <button class="filter-btn" data-category="cocktail">Cocktail</button>
+  <button class="filter-btn" data-category="wedding">Wedding</button>
+  <button class="filter-btn" data-category="bridal">Bridal</button>
+</section>
+
+<!-- PRODUCTS -->
+<section class="product-grid" id="productGrid">
+
+  <div class="product-card festive">
+    <img src="images/dress1.jpeg" alt="Festive Anarkali">
+    <h3>Festive Anarkali</h3>
+    <p>₹2,500 / 3 days</p>
+  </div>
+
+  <div class="product-card cocktail">
+    <img src="images/dress2.jpeg" alt="Cocktail Gown">
+    <h3>Cocktail Gown</h3>
+    <p>₹3,200 / 3 days</p>
+  </div>
+
+  <div class="product-card wedding">
+    <img src="images/dress3.jpeg" alt="Wedding Lehenga">
+    <h3>Wedding Lehenga</h3>
+    <p>₹4,500 / 3 days</p>
+  </div>
+
+  <div class="product-card bridal">
+    <img src="images/dress4.jpeg" alt="Bridal Red Lehenga">
+    <h3>Bridal Red Lehenga</h3>
+    <p>₹6,500 / 3 days</p>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 GlamRack | Rent Your Style</p>
+</footer>
+
+<!-- JS (FILTER + ANIMATION) -->
+<script>
+const buttons = document.querySelectorAll(".filter-btn");
+const cards = document.querySelectorAll(".product-card");
+
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    buttons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const category = btn.dataset.category;
+
+    cards.forEach(card => {
+      card.style.display =
+        category === "all" || card.classList.contains(category)
+        ? "block"
+        : "none";
+    });
+  });
+});
+</script>
+
+</body>
+</html>
